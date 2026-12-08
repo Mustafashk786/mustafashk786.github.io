@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="color-scheme" content="dark">
+
+  <title>Truth Interactive — Independent Game Studio | Parking Panic 3D</title>
+  <meta name="description" content="Truth Interactive is an independent game studio. Our game Parking Panic 3D is a challenging 3D parking puzzle with 150 levels, available on Google Play.">
+  <link rel="canonical" href="https://mustafashk786.github.io/">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Truth Interactive">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Truth Interactive">
+  <meta property="og:title" content="Truth Interactive — Independent Game Studio">
+  <meta property="og:description" content="Makers of Parking Panic 3D, a challenging 3D parking puzzle game with 150 levels. Available on Google Play.">
+  <meta property="og:url" content="https://mustafashk786.github.io/">
+  <meta property="og:image" content="https://mustafashk786.github.io/parking-panic-3d-privacy/studio/img/og-truth-interactive-1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Truth Interactive — independent game studio">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Truth Interactive — Independent Game Studio">
+  <meta name="twitter:description" content="Makers of Parking Panic 3D, a challenging 3D parking puzzle game with 150 levels.">
+  <meta name="twitter:image" content="https://mustafashk786.github.io/parking-panic-3d-privacy/studio/img/og-truth-interactive-1200x630.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f0ede6'/%3E%3Cpath d='M9 10.5h14M16 10.5v12' stroke='%230b0c0e' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='22.5' cy='21.5' r='2.4' fill='%23eba53e'/%3E%3C/svg%3E">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://mustafashk786.github.io/#org",
+        "name": "Truth Interactive",
+        "url": "https://mustafashk786.github.io/",
+        "email": "vobrovo@gmail.com",
+        "description": "Independent game studio creating original games for mobile and PC."
+      },
+      {
+        "@type": "MobileApplication",
+        "name": "Parking Panic 3D",
+        "operatingSystem": "Android",
+        "applicationCategory": "GameApplication",
+        "description": "A challenging 3D parking puzzle game featuring 150 levels.",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.truthinteractive.parkingpanic3d",
+        "author": { "@id": "https://mustafashk786.github.io/#org" },
+        "publisher": { "@id": "https://mustafashk786.github.io/#org" }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0c0e; --bg-2: #101215; --bg-3: #07080a;
+      --surface: #15181c; --surface-2: #1b1f24; --surface-3: #23282e;
+      --line: rgba(240, 237, 230, 0.08); --line-2: rgba(240, 237, 230, 0.15); --line-3: rgba(240, 237, 230, 0.28);
+      --text: #f0ede6; --text-2: #b8bac0; --muted: #8f939b;
+      --accent: #eba53e; --accent-2: #f6c47c; --accent-text: #f0b158;
+      --accent-ink: #160f04; --accent-soft: rgba(235, 165, 62, 0.14);
+      --steel: #8fb6de;
+      --focus: #f6c47c;
+      --car-red: #e5484d; --car-yellow: #f2c230; --car-blue: #3e7bd6; --car-green: #3fae6a;
+      --car-orange: #f08a3c; --car-purple: #8b5cf6; --car-teal: #22a3a0; --car-white: #e7e3da;
+
+      --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+
+      --container: 1200px;
+      --gutter: clamp(20px, 5vw, 56px);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --section-y: clamp(72px, 10vw, 140px);
+      --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 400 1.0625rem/1.65 var(--font-sans);
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    .visually-hidden {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      background: var(--accent); color: var(--accent-ink); padding: 10px 16px; border-radius: 8px;
+      font-weight: 600; text-decoration: none; transition: top .2s;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 12px 22px; border-radius: 999px;
+      font: 600 0.98rem/1.2 var(--font-sans); text-decoration: none;
+      border: 1px solid transparent; transition: background-color .2s, border-color .2s, transform .2s var(--ease), color .2s;
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { background: var(--accent-2); }
+    .btn-ghost { border-color: var(--line-3); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--text); background: rgba(240,237,230,.04); }
+    .btn-sm { min-height: 40px; padding: 8px 16px; font-size: .9rem; }
+
+    /* ---------- Navigation ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 12, 14, 0.82);
+      -webkit-backdrop-filter: saturate(140%) blur(14px); backdrop-filter: saturate(140%) blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; gap: 24px; min-height: 68px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
+    .brand-mark { width: 34px; height: 34px; flex: none; }
+    .brand-word { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-word strong { font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; letter-spacing: -0.01em; }
+    .brand-word small { font-size: .72rem; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a {
+      display: block; padding: 8px 12px; border-radius: 8px;
+      color: var(--text-2); text-decoration: none; font-size: .94rem; font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); background: rgba(240,237,230,.05); }
+
+    /* ---------- Shared section type ---------- */
+    .section { padding-block: var(--section-y); border-top: 1px solid var(--line); }
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px;
+      font: 600 .78rem/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .eyebrow b { color: var(--accent-text); font-weight: 600; }
+    .eyebrow::after { content: ""; flex: 0 0 48px; height: 1px; background: var(--line-2); }
+    .h2 { font-size: clamp(2.2rem, 5.2vw, 4rem); }
+    .lede { color: var(--text-2); font-size: clamp(1.05rem, 1.6vw, 1.2rem); max-width: 60ch; margin-top: 20px; }
+    .accent { color: var(--accent); }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; overflow: hidden; padding-block: clamp(56px, 9vw, 120px) clamp(64px, 9vw, 120px); }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(60% 55% at 78% 18%, rgba(235,165,62,.20), transparent 70%),
+        radial-gradient(40% 40% at 10% 90%, rgba(143,182,222,.07), transparent 70%);
+    }
+    .hero::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(240,237,230,.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(240,237,230,.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 100%);
+      mask-image: linear-gradient(to top, #000 0%, transparent 100%);
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; gap: clamp(40px, 6vw, 72px); align-items: center; grid-template-columns: 1.1fr .9fr; }
+    .kicker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .kicker li {
+      font: 500 .78rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text-2); padding: 7px 11px; border: 1px solid var(--line-2); border-radius: 999px;
+    }
+    .hero-title { font-size: clamp(2.8rem, 7.4vw, 6rem); line-height: .96; letter-spacing: -0.035em; }
+    .hero-sub { margin-top: 26px; color: var(--text-2); font-size: clamp(1.08rem, 1.7vw, 1.25rem); max-width: 46ch; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+
+    /* Puzzle board illustration */
+    .board-card {
+      background: var(--surface); border: 1px solid var(--line-2); border-radius: 22px; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,.35), 0 50px 100px -40px rgba(0,0,0,.85);
+    }
+    .board-chrome {
+      display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+      border-bottom: 1px solid var(--line); background: #181b20;
+      font: 500 .74rem/1 var(--font-mono); color: var(--muted);
+    }
+    .board-chrome i { width: 9px; height: 9px; border-radius: 50%; background: var(--surface-3); }
+    .board-chrome span { margin-left: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .board-stage { padding: clamp(18px, 3vw, 28px); background: #0e1013; }
+    .board {
+      --cell: calc(100% / 6);
+      position: relative; aspect-ratio: 1; border-radius: 14px;
+      background-color: #1a1d22;
+      background-image:
+        linear-gradient(to right, rgba(240,237,230,.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(240,237,230,.09) 1px, transparent 1px);
+      background-size: var(--cell) var(--cell);
+      box-shadow: inset 0 0 0 2px #2a2e35;
+    }
+    .board::after { /* exit gate on row 3 */
+      content: ""; position: absolute; right: -6px; top: calc(var(--cell) * 2 + 10%); height: calc(var(--cell) - 20%);
+      width: 6px; border-radius: 0 4px 4px 0; background: var(--accent);
+      box-shadow: 0 0 18px rgba(235,165,62,.6);
+    }
+    .car {
+      position: absolute;
+      left: calc(var(--x) * var(--cell)); top: calc(var(--y) * var(--cell));
+      width: calc(var(--w) * var(--cell)); height: calc(var(--h) * var(--cell));
+      padding: 5px;
+    }
+    .car i {
+      display: block; width: 100%; height: 100%; border-radius: 9px;
+      background: linear-gradient(160deg, rgba(255,255,255,.22), transparent 45%), var(--c);
+      box-shadow: 0 6px 12px rgba(0,0,0,.55), inset 0 -3px 0 rgba(0,0,0,.18);
+      position: relative;
+    }
+    .car i::after { /* windscreen */
+      content: ""; position: absolute; background: rgba(10,14,20,.55); border-radius: 4px;
+    }
+    .car.h i::after { top: 22%; bottom: 22%; right: 14%; width: 16%; }
+    .car.v i::after { left: 22%; right: 22%; top: 14%; height: 16%; }
+    .car.hero-car i { box-shadow: 0 0 0 2px var(--accent-2), 0 0 22px rgba(229,72,77,.45), 0 6px 12px rgba(0,0,0,.55); }
+    @media (prefers-reduced-motion: no-preference) {
+      .car.hero-car { animation: nudge 3.2s var(--ease) infinite; }
+      @keyframes nudge { 0%, 55%, 100% { transform: translateX(0); } 70% { transform: translateX(6%); } }
+    }
+    .board-foot {
+      display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px;
+      border-top: 1px solid var(--line); font: 500 .74rem/1 var(--font-mono); color: var(--muted);
+    }
+    .board-foot b { color: var(--accent-text); font-weight: 600; }
+
+    /* ---------- Game section ---------- */
+    .game-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 6vw, 80px); align-items: start; margin-top: 48px; }
+    .game-card {
+      position: relative; border-radius: var(--radius); border: 1px solid var(--line-2);
+      background: linear-gradient(160deg, #1d1813 0%, #0f1013 62%); padding: clamp(24px, 4vw, 40px);
+      overflow: hidden;
+    }
+    .game-card::before {
+      content: ""; position: absolute; inset: -40% -30% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, rgba(235,165,62,.22), transparent 65%); pointer-events: none;
+    }
+    .game-icon {
+      position: relative; width: 96px; height: 96px; border-radius: 22px;
+      background: linear-gradient(150deg, #23282e, #101215); border: 1px solid var(--line-2);
+      display: grid; place-items: center; box-shadow: 0 18px 40px -18px rgba(0,0,0,.8);
+    }
+    .game-icon svg { width: 60px; height: 60px; }
+    .game-name { position: relative; margin-top: 26px; font-size: clamp(2rem, 4vw, 3rem); }
+    .game-tag { position: relative; margin-top: 10px; color: var(--text-2); }
+    .stat-row { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }
+    .stat { border: 1px solid var(--line-2); border-radius: var(--radius-sm); padding: 14px; background: rgba(11,12,14,.5); }
+    .stat strong { display: block; font-family: var(--font-display); font-size: 1.7rem; line-height: 1; color: var(--accent); }
+    .stat span { display: block; margin-top: 6px; font-size: .82rem; color: var(--muted); }
+    .game-actions { position: relative; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+    .game-copy h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+    .game-copy > p { margin-top: 16px; color: var(--text-2); max-width: 58ch; }
+    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 32px; }
+    .feature { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-2); }
+    .feature svg { width: 26px; height: 26px; color: var(--accent); }
+    .feature h4 { margin: 14px 0 6px; font: 650 1.02rem/1.3 var(--font-sans); }
+    .feature p { color: var(--text-2); font-size: .94rem; line-height: 1.55; }
+
+    /* ---------- Studio ---------- */
+    .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: end; }
+    .values { display: grid; gap: 0; border-top: 1px solid var(--line-2); }
+    .values li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line-2); }
+    .values b { font: 600 .82rem/1.9 var(--font-mono); color: var(--accent-text); }
+    .values strong { display: block; font-weight: 650; }
+    .values span { color: var(--text-2); font-size: .96rem; }
+
+    /* ---------- Legal / Privacy ---------- */
+    .legal-panel {
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(28px, 5vw, 64px); align-items: center;
+      border: 1px solid var(--line-2); border-radius: var(--radius); padding: clamp(28px, 5vw, 56px);
+      background: var(--surface);
+    }
+    .legal-panel h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+    .legal-panel p { color: var(--text-2); margin-top: 16px; max-width: 56ch; }
+    .legal-links { display: grid; gap: 10px; }
+    .legal-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 18px 20px; border: 1px solid var(--line-2); border-radius: var(--radius-sm);
+      text-decoration: none; background: var(--bg-2); transition: border-color .2s, background-color .2s;
+    }
+    .legal-link:hover { border-color: var(--accent); background: var(--surface-2); }
+    .legal-link strong { display: block; font-weight: 650; }
+    .legal-link small { display: block; color: var(--muted); font-size: .84rem; margin-top: 2px; }
+    .legal-link svg { width: 18px; height: 18px; flex: none; color: var(--accent); }
+    .legal-link.primary { border-color: rgba(235,165,62,.55); background: var(--accent-soft); }
+
+    /* ---------- Contact ---------- */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+    .contact-card { border: 1px solid var(--line-2); border-radius: var(--radius); padding: clamp(24px, 4vw, 36px); background: var(--bg-2); }
+    .contact-card dt { font: 600 .74rem/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .contact-card dd { margin: 10px 0 26px; font-size: 1.12rem; }
+    .contact-card dd:last-child { margin-bottom: 0; }
+    .email-link {
+      color: var(--accent-text); font-weight: 600; text-decoration: underline;
+      text-decoration-color: rgba(235,165,62,.45); text-underline-offset: 4px; word-break: break-all;
+    }
+    .email-link:hover { color: var(--accent-2); text-decoration-color: currentColor; }
+
+    /* ---------- Footer ---------- */
+    .footer { background: var(--bg-3); border-top: 1px solid var(--line); padding-block: 48px 40px; font-size: .92rem; color: var(--muted); }
+    .footer-top { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: flex-start; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+    .footer-nav a { color: var(--text-2); text-decoration: none; }
+    .footer-nav a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    .footer-nav a.strong { color: var(--accent-text); font-weight: 600; }
+    .footer-bottom { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .hero-grid, .game-grid, .studio-grid, .legal-panel, .contact-grid { grid-template-columns: 1fr; }
+      .hero-art { max-width: 440px; }
+      .nav-links li.opt { display: none; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .brand-word small { display: none; }
+      .features { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .stat { padding: 12px 10px; }
+      .stat strong { font-size: 1.4rem; }
+      .hero-ctas .btn, .game-actions .btn { flex: 1 1 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+    @media print {
+      .nav, .hero::before, .hero::after { display: none; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Truth Interactive — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f0ede6"/><path d="M9 10.5h14M16 10.5v12" stroke="#0b0c0e" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="22.5" cy="21.5" r="2.4" fill="#eba53e"/></svg>
+      <span class="brand-word"><strong>Truth Interactive</strong><small>Game Studio</small></span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#parking-panic-3d">Parking Panic 3D</a></li>
+        <li class="opt"><a href="#studio">Studio</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li class="opt"><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.truthinteractive.parkingpanic3d" rel="noopener">Get the game</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <ul class="kicker" aria-label="Studio at a glance">
+          <li>Independent game studio</li>
+          <li>Mobile &amp; PC</li>
+        </ul>
+        <h1 class="hero-title" id="hero-title">Truth Interactive.<br><span class="accent">Original games,</span><br>made with care.</h1>
+        <p class="hero-sub">We are an independent game studio building focused, polished games. Our first release is <strong>Parking Panic 3D</strong> &mdash; a challenging 3D parking puzzle, now on Google Play.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#parking-panic-3d">Discover Parking Panic 3D
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn-ghost" href="https://mustafashk786.github.io/parking-panic-3d-privacy/">Privacy Policy</a>
+        </div>
+      </div>
+
+      <figure class="hero-art" style="margin:0">
+        <div class="board-card">
+          <div class="board-chrome" aria-hidden="true"><i></i><i></i><i></i><span>parking_panic_3d / level_001</span></div>
+          <div class="board-stage">
+            <div class="board" role="img" aria-label="Illustration of a sliding-car parking puzzle: a red car must reach the exit on the right while other cars block the way.">
+              <div class="car h hero-car" style="--x:0;--y:2;--w:2;--h:1;--c:var(--car-red)"><i></i></div>
+              <div class="car v" style="--x:2;--y:1;--w:1;--h:2;--c:var(--car-yellow)"><i></i></div>
+              <div class="car v" style="--x:4;--y:2;--w:1;--h:3;--c:var(--car-blue)"><i></i></div>
+              <div class="car h" style="--x:2;--y:0;--w:2;--h:1;--c:var(--car-green)"><i></i></div>
+              <div class="car h" style="--x:3;--y:5;--w:3;--h:1;--c:var(--car-orange)"><i></i></div>
+              <div class="car v" style="--x:5;--y:0;--w:1;--h:2;--c:var(--car-purple)"><i></i></div>
+              <div class="car v" style="--x:0;--y:3;--w:1;--h:2;--c:var(--car-teal)"><i></i></div>
+              <div class="car h" style="--x:3;--y:1;--w:2;--h:1;--c:var(--car-white)"><i></i></div>
+            </div>
+          </div>
+          <div class="board-foot" aria-hidden="true"><span>Level <b>001</b> / 150</span><span>Goal: clear the exit</span></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section class="section" id="parking-panic-3d" aria-labelledby="game-title">
+    <div class="container">
+      <p class="eyebrow"><b>01</b>&nbsp;Our game</p>
+      <h2 class="h2" id="game-title">Parking Panic 3D</h2>
+      <p class="lede">A challenging 3D parking puzzle game featuring 150 levels. Slide the cars, open a path and get out of the jam &mdash; one smart move at a time.</p>
+
+      <div class="game-grid">
+        <div class="game-card">
+          <div class="game-icon" aria-hidden="true">
+            <svg viewBox="0 0 60 60">
+              <rect x="6" y="24" width="30" height="13" rx="4" fill="#e5484d"/>
+              <rect x="27" y="27" width="6" height="7" rx="1.5" fill="rgba(10,14,20,.55)"/>
+              <rect x="40" y="6" width="13" height="28" rx="4" fill="#f2c230"/>
+              <rect x="20" y="42" width="33" height="12" rx="4" fill="#3e7bd6"/>
+              <rect x="56" y="24" width="3" height="13" rx="1.5" fill="#eba53e"/>
+            </svg>
+          </div>
+          <h3 class="game-name">Parking Panic 3D</h3>
+          <p class="game-tag">3D puzzle &middot; Android &middot; by Truth Interactive</p>
+          <dl class="stat-row">
+            <div class="stat"><dt class="visually-hidden">Levels</dt><dd style="margin:0"><strong>150</strong><span>Levels</span></dd></div>
+            <div class="stat"><dt class="visually-hidden">Genre</dt><dd style="margin:0"><strong>3D</strong><span>Puzzle</span></dd></div>
+            <div class="stat"><dt class="visually-hidden">Platform</dt><dd style="margin:0"><strong>Android</strong><span>Google Play</span></dd></div>
+          </dl>
+          <div class="game-actions">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.truthinteractive.parkingpanic3d" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .4.4.6.7.4L21 12.6c.3-.2.3-.7 0-.9L4.7 2.2c-.3-.2-.7 0-.7.4z"/></svg>
+              Get it on Google Play
+            </a>
+            <a class="btn btn-ghost" href="https://mustafashk786.github.io/parking-panic-3d-privacy/">Privacy Policy</a>
+          </div>
+        </div>
+
+        <div class="game-copy">
+          <h3>Think before you move.</h3>
+          <p>Every level is a crowded parking lot. Cars only slide forwards and backwards, so each move changes the puzzle. Plan ahead, free the way and drive your car to the exit. Early levels teach the rules; later ones will test your patience and your planning.</p>
+          <ul class="features">
+            <li class="feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <h4>150 challenging levels</h4>
+              <p>A steady climb in difficulty, from quick warm-ups to real brain-teasers.</p>
+            </li>
+            <li class="feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2 3 7l9 5 9-5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+              <h4>Clean 3D presentation</h4>
+              <p>Readable 3D parking lots that keep the focus on the puzzle.</p>
+            </li>
+            <li class="feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <h4>Play at your pace</h4>
+              <p>Short sessions or long streaks &mdash; pick up a level whenever you have a minute.</p>
+            </li>
+            <li class="feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>
+              <h4>Pure logic</h4>
+              <p>No luck involved. Every jam has a solution waiting to be found.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STUDIO ================= -->
+  <section class="section" id="studio" aria-labelledby="studio-title" style="background:var(--bg-2)">
+    <div class="container studio-grid">
+      <div>
+        <p class="eyebrow"><b>02</b>&nbsp;The studio</p>
+        <h2 class="h2" id="studio-title">Small studio.<br><span class="accent">Big attention</span> to detail.</h2>
+        <p class="lede">Truth Interactive is an independent game development studio. We design, build and support our games ourselves, which means every level, every screen and every update gets personal attention.</p>
+      </div>
+      <ul class="values">
+        <li><b>01</b><div><strong>Original ideas</strong><span>Every title starts from our own concept and design.</span></div></li>
+        <li><b>02</b><div><strong>Respect for players</strong><span>Fair design, clear information and a transparent privacy policy.</span></div></li>
+        <li><b>03</b><div><strong>Long-term support</strong><span>We keep improving our games after launch.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= PRIVACY / LEGAL ================= -->
+  <section class="section" id="privacy" aria-labelledby="privacy-title">
+    <div class="container">
+      <div class="legal-panel">
+        <div>
+          <p class="eyebrow"><b>03</b>&nbsp;Privacy &amp; legal</p>
+          <h2 id="privacy-title">Your privacy matters.</h2>
+          <p>Our Privacy Policy explains what information Parking Panic 3D collects, how it is used, and the choices you have. Please read it before using the game.</p>
+        </div>
+        <div class="legal-links">
+          <a class="legal-link primary" href="https://mustafashk786.github.io/parking-panic-3d-privacy/">
+            <span><strong>Privacy Policy</strong><small>Parking Panic 3D</small></span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+          </a>
+          <a class="legal-link" href="https://mustafashk786.github.io/parking-panic-3d-privacy/terms-of-service.html">
+            <span><strong>Terms of Service</strong><small>Rules for using our games</small></span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+          </a>
+          <a class="legal-link" href="https://mustafashk786.github.io/parking-panic-3d-privacy/account-deletion.html">
+            <span><strong>Account &amp; data deletion</strong><small>How to request deletion</small></span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section" id="contact" aria-labelledby="contact-title" style="background:var(--bg-2)">
+    <div class="container contact-grid">
+      <div>
+        <p class="eyebrow"><b>04</b>&nbsp;Contact</p>
+        <h2 class="h2" id="contact-title">Get in touch.</h2>
+        <p class="lede">Questions about Parking Panic 3D, a bug to report, or a privacy request? Contact our support team and we will get back to you.</p>
+      </div>
+      <dl class="contact-card">
+        <dt>Support email</dt>
+        <dd>
+          <a class="email-link" href="mailto:vobrovo@gmail.com">vobrovo@gmail.com</a>
+        </dd>
+        <dt>Developer</dt>
+        <dd>Truth Interactive</dd>
+        <dt>Game</dt>
+        <dd><a href="https://play.google.com/store/apps/details?id=com.truthinteractive.parkingpanic3d" rel="noopener">Parking Panic 3D on Google Play</a></dd>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand" href="#top" aria-label="Truth Interactive — back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f0ede6"/><path d="M9 10.5h14M16 10.5v12" stroke="#0b0c0e" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="22.5" cy="21.5" r="2.4" fill="#eba53e"/></svg>
+        <span class="brand-word"><strong>Truth Interactive</strong><small>Game Studio</small></span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#parking-panic-3d">Parking Panic 3D</a>
+        <a href="https://play.google.com/store/apps/details?id=com.truthinteractive.parkingpanic3d" rel="noopener">Google Play</a>
+        <a class="strong" href="https://mustafashk786.github.io/parking-panic-3d-privacy/">Privacy Policy</a>
+        <a href="https://mustafashk786.github.io/parking-panic-3d-privacy/terms-of-service.html">Terms of Service</a>
+        <a href="mailto:vobrovo@gmail.com">vobrovo@gmail.com</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Truth Interactive. All rights reserved.</span>
+      <span>Google Play is a trademark of Google LLC.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
